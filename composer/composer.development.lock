@@ -12,7 +12,7 @@
             "dist": {
                 "type": "path",
                 "url": "C:/xampp/htdocs/uc/arbor/arbor",
-                "reference": "6eff22e1945d165d6d9abee83c60cfa92a65dbda"
+                "reference": "7a929ceb82a19393f8411b0b3673b77c47e8bb3f"
             },
             "require": {
                 "php": ">=8.1"

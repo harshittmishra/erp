@@ -5,10 +5,9 @@ namespace Sys\providers;
 use Arbor\config\Config;
 use Arbor\container\ServiceProvider;
 use Arbor\database\connection\ConnectionPool;
-use Arbor\database\DatabaseResolver;
+use Arbor\database\DBFactory;
 use Arbor\database\orm\Model;
 use Arbor\container\Container;
-use Arbor\container\ServiceContainer;
 
 /**
  * Class DatabaseProvider
@@ -25,7 +24,7 @@ use Arbor\container\ServiceContainer;
  */
 class DatabaseProvider extends ServiceProvider
 {
-    protected bool $defferred = true;
+    protected bool $deferred = false;
 
     /**
      * Register method implementation (required by ServiceProvider contract).
@@ -39,7 +38,6 @@ class DatabaseProvider extends ServiceProvider
     public function register(): void
     {
         Container::singleton(ConnectionPool::class, static function () {
-
             return new ConnectionPool(
                 Config::get('database.connections'),
                 Config::get('database.maxRetries'),
@@ -47,22 +45,12 @@ class DatabaseProvider extends ServiceProvider
             );
         });
 
-        /**
-         *
-         * @param ServiceContainer $container The dependency injection container instance.
-         *
-         */
-        Container::singleton(DatabaseResolver::class, static function () {
-
-            $connectionPool = Container::resolve(ConnectionPool::class);
-            $databaseResolver = new DatabaseResolver($connectionPool);
-
-            $databaseResolver->byConfig();
-
-            // default database at global level.
-            $databaseResolver->setDefault('main');
-
-            return $databaseResolver;
+        Container::singleton(DBFactory::class, static function () {
+            return new DBFactory(
+                Container::get(ConnectionPool::class),
+                Config::get('database.default', 'main'),
+                Config::get('database.schema_alter_grouping', true)
+            );
         });
     }
 
@@ -70,8 +58,8 @@ class DatabaseProvider extends ServiceProvider
     // boot services registered in this provider.
     public function boot(): void
     {
-        $databaseResolver = Container::resolve(DatabaseResolver::class);
-        Model::setResolver($databaseResolver);
+        $DBFactory = Container::resolve(DBFactory::class);
+        Model::setResolver($DBFactory);
     }
 
 
@@ -84,7 +72,7 @@ class DatabaseProvider extends ServiceProvider
     {
         return [
             ConnectionPool::class,
-            DatabaseResolver::class
+            DBFactory::class,
         ];
     }
 
@@ -101,9 +89,8 @@ class DatabaseProvider extends ServiceProvider
     public function aliases(): array
     {
         return [
-            'ConnectionPool' => ConnectionPool::class,
             'dbPool' => ConnectionPool::class,
-            'dbResolver' => DatabaseResolver::class
+            'DBFactory' => DBFactory::class,
         ];
     }
 }

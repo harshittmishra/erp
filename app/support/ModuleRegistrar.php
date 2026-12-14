@@ -5,11 +5,17 @@ namespace App\support;
 use Arbor\view\View;
 use Arbor\config\Config;
 use Arbor\collections\Collect;
+use Arbor\migration\Migrate;
+
 
 class ModuleRegistrar
 {
-    public static function register(string $folder, string $path): void
-    {
+    public static function register(
+        string $folder,
+        string $path,
+        array $dependencies = []
+    ): void {
+
         $assets_url = Config::get('root.assets_url') . "/{$folder}/";
 
         Collect::add('import-map', [
@@ -20,6 +26,12 @@ class ModuleRegistrar
             $folder,
             $path,
             $assets_url
+        );
+
+        Migrate::registerModule(
+            $folder,
+            normalizeDirPath($path . '/database'),
+            $dependencies
         );
     }
 }

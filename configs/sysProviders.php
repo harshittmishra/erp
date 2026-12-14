@@ -8,6 +8,7 @@ use Sys\providers\RouterProvider;
 use Sys\providers\ScopeProvider;
 use Sys\providers\ValidationProvider;
 use Sys\providers\CollectionProvider;
+use Sys\providers\MigrationProvider;
 
 
 /**
@@ -31,4 +32,5 @@ return [
     RouterProvider::class,
     DatabaseProvider::class,
     ValidationProvider::class,
+    MigrationProvider::class
 ];

@@ -13,15 +13,15 @@ class ConfigProvider extends ServiceProvider
     {
         // environment variables.
         $jsonConfig = new JsonConfigurator(
-            path: '../env/',
+            path: $GLOBALS['root'] . '/env/',
             shouldMerge: true,
-            suffix: getenv('ARBOR_APP_ENV') ?: 'production',
+            suffix: getenv('ARBOR_APP_ENV') ?: 'development',
         );
 
         Container::singleton(JsonConfigurator::class, static fn() => $jsonConfig);
 
         // application configuration.
-        $config = new Configurator('../configs');
+        $config = new Configurator($GLOBALS['root'] . '/configs');
         $config->finalize();
 
         Container::singleton(Configurator::class, static fn() => $config);

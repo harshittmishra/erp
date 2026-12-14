@@ -11,9 +11,10 @@ use Arbor\execution\ExecutionKernel;
 use Sys\providers\ConfigProvider;
 use Arbor\config\Config;
 
+$root = dirname(__DIR__);
 
 // Load Composer autoloader
-require_once '../vendor/autoload.php';
+require_once $root . '/vendor/autoload.php';
 
 // Bootstrap and configure the application
 $app = (new App())
@@ -22,7 +23,7 @@ $app = (new App())
     ->providers(Config::get('appProviders'))
     ->boot();
 
-//include_once 'test.php';
+// include_once 'test.php';
 
 // handling http
 $app->get(ExecutionKernel::class)

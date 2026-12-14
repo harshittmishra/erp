@@ -17,7 +17,11 @@ final class UserProvider extends ServiceProvider
 
     public function boot(): void
     {
-        ModuleRegistrar::register('user', __DIR__);
+        ModuleRegistrar::register(
+            'user',
+            __DIR__,
+            ['location']
+        );
 
         $this->viewRoutes();
         $this->apiRoutes();

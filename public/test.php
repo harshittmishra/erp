@@ -1,10 +1,8 @@
-<pre>
 <?php
 
-use Arbor\config\Config;
+use Arbor\migration\Migrate;
 
-print_r(Config::get('database'));
-
-// echo JsonConfig::get('database.password');
+echo '<pre>';
+Migrate::rollback();
 
 exit;

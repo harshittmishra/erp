@@ -11,6 +11,8 @@ return [
      */
     'maxRetries' => 3,
     'retryDelay' => 1000, // milliseconds
+    'default' => 'main',
+    'schema_alter_grouping' => true,
 
     /**
      * Database Connections
