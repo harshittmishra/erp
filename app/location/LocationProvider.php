@@ -26,7 +26,7 @@ class LocationProvider extends ServiceProvider
             ->middlewares(Collect::get('authGuards'))
             ->name('location');
 
-        Route::get('/location-new', LocationController::class)
+        Route::get('/create-location', [LocationController::class, 'create'])
             ->middlewares(Collect::get('authGuards'))
             ->name('new-location');
 

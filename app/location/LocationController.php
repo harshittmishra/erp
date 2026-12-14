@@ -10,7 +10,11 @@ class LocationController
 {
     public function __invoke(): Response
     {
-        // solve this with template
         return Respond::html(View::render('location://views/location'));
+    }
+
+    public function create(): Response
+    {
+        return Respond::html(View::render('location://views/create-location'));
     }
 }

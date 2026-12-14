@@ -29,10 +29,7 @@ class AuthNGuard
                 return $this->invalidToken($input);
             }
         } catch (Throwable $e) {
-            return Respond::json([
-                'success' => false,
-                'message' => 'Invalid or expired session',
-            ], 401);
+            return $this->invalidToken($input);
         }
 
         // The token is valid; continue to the next middleware/controller.

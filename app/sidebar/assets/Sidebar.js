@@ -20,9 +20,9 @@ export default class Sidebar {
       const toggle = new Toggle({
         trigger,
         panel,
+        initialState: item.classList.contains("active") ? "open" : "closed",
         closeOutside: false,
         closeEscape: false,
-        initialState: "open",
         onOpen: () => {
           item.classList.add("active");
         },

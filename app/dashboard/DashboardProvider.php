@@ -31,7 +31,8 @@ class DashboardProvider extends ServiceProvider
     public function sidebarEntry()
     {
         $dashboard = (new SidebarEntry('dashboard'))
-            ->icon("dashboard://assets/img/dashboard.png")->collapsed(true);
+            ->icon("dashboard://assets/img/dashboard.png")
+            ->collapsed(true);
 
         $dashboard->addChildren(
             'administration',
