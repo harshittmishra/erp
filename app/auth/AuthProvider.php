@@ -27,7 +27,11 @@ class AuthProvider extends ServiceProvider
 
     public function boot(): void
     {
-        ModuleRegistrar::register('auth', __DIR__);
+        ModuleRegistrar::register(
+            'auth',
+            __DIR__,
+            ['user']
+        );
 
         // collection keys
         // guards

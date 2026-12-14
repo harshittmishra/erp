@@ -19,8 +19,7 @@ final class UserProvider extends ServiceProvider
     {
         ModuleRegistrar::register(
             'user',
-            __DIR__,
-            ['location']
+            __DIR__
         );
 
         $this->viewRoutes();
