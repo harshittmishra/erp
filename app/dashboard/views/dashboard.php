@@ -6,7 +6,7 @@ document()->style('dashboard://assets/css/dashboard.css', [], 10);
 document()->style('css/inputs.css');
 document()->style('calendar/calendar.css');
 
-document()->initScript('dashboard://assets/js/dashboard.js', 'Dashboard');
+document()->initScript('dashboard://assets/js/Dashboard.js', 'Dashboard');
 
 View::startComponent('view://layouts/dashboard');
 
