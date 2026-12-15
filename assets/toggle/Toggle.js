@@ -1,114 +1,117 @@
 export default class Toggle {
   constructor({
-    trigger,
     panel,
+    trigger = null,
+    initialState = "closed",
     closeOutside = true,
     closeEscape = true,
     stateAttr = "data-state",
-    initialState = null,
     onOpen = null,
     onClose = null,
   }) {
-    if (!trigger || !panel) {
-      throw new Error("Toggle requires trigger and panel.");
+    if (!panel) {
+      throw new Error("Toggle requires a panel.");
     }
 
-    this.triggerEl = this.getTrigger(trigger);
-    this.panelEl = this.getPanel(panel);
-
-    if (this.triggerEl === this.panelEl) {
-      throw new Error("Toggle trigger and panel cannot be the same element.");
+    if (!["open", "closed"].includes(initialState)) {
+      throw new Error('initialState must be "open" or "closed".');
     }
 
     if (typeof closeOutside !== "boolean" || typeof closeEscape !== "boolean") {
-      throw new Error("Toggle closeOutside and closeEscape must be booleans.");
+      throw new Error("closeOutside and closeEscape must be booleans.");
     }
-
-    this.closeOutside = closeOutside;
-    this.closeEscape = closeEscape;
 
     if (
       typeof stateAttr !== "string" ||
       !stateAttr.trim() ||
       stateAttr.toLowerCase() === "aria-expanded"
     ) {
-      throw new Error(
-        "Toggle stateAttr must be a valid, non-ARIA state attribute.",
-      );
+      throw new Error("Invalid stateAttr.");
     }
-
-    this.stateAttr = stateAttr;
 
     if (
       (onOpen !== null && typeof onOpen !== "function") ||
       (onClose !== null && typeof onClose !== "function")
     ) {
-      throw new Error("Toggle callbacks must be functions or null.");
+      throw new Error("Callbacks must be functions or null.");
     }
+
+    this.panelEl = this.getElement(panel, "panel");
+    this.triggerEl = trigger ? this.getElement(trigger, "trigger") : null;
+
+    if (this.triggerEl === this.panelEl) {
+      throw new Error("Trigger and panel cannot be the same element.");
+    }
+
+    this.stateAttr = stateAttr;
+    this.closeOutside = closeOutside;
+    this.closeEscape = closeEscape;
+    this.ignoreOutside = [];
 
     this.onOpen = onOpen;
     this.onClose = onClose;
-
     this.destroyed = false;
 
-    this.originalExpanded = this.triggerEl.getAttribute("aria-expanded");
-    this.originalState = this.panelEl.getAttribute(this.stateAttr);
-
-    if (initialState !== null && !["open", "closed"].includes(initialState)) {
-      throw new Error('Toggle initialState must be "open", "closed", or null.');
-    }
-
-    const isOpen =
-      initialState === null
-        ? this.triggerEl.getAttribute("aria-expanded") === "true"
-        : initialState === "open";
-
-    this.setState(isOpen);
+    this.originalState = this.panelEl.getAttribute(stateAttr);
+    this.originalExpanded = this.triggerEl?.getAttribute("aria-expanded");
 
     this.handleClick = this.handleClick.bind(this);
     this.handleKeydown = this.handleKeydown.bind(this);
 
-    document.addEventListener("click", this.handleClick);
-    document.addEventListener("keydown", this.handleKeydown);
-  }
+    this.setState(initialState, false);
 
-  getTrigger(trigger) {
-    const element =
-      typeof trigger === "string" ? document.querySelector(trigger) : trigger;
-
-    if (!(element instanceof Element)) {
-      throw new Error("Toggle trigger must be a valid DOM Element.");
+    if (this.triggerEl || closeOutside) {
+      document.addEventListener("click", this.handleClick);
     }
 
-    return element;
+    if (closeEscape) {
+      document.addEventListener("keydown", this.handleKeydown);
+    }
   }
 
-  getPanel(panel) {
-    const element =
-      typeof panel === "string" ? document.querySelector(panel) : panel;
+  setIgnoreOutside(elements) {
 
-    if (!(element instanceof Element)) {
-      throw new Error("Toggle panel must be a valid DOM Element.");
+    if (!Array.isArray(elements)) {
+      throw new Error("ignoreOutside must be an array.");
     }
 
-    return element;
+    this.ignoreOutside = elements.flatMap((element) => {
+      // Direct DOM element
+      if (element instanceof Element) {
+        return [element];
+      }
+
+      // CSS selector
+      if (typeof element === "string") {
+        return Array.from(document.querySelectorAll(element));
+      }
+
+      throw new Error(
+        "ignoreOutside items must be DOM elements or CSS selectors."
+      );
+    });
+
+    // Remove duplicates
+    this.ignoreOutside = [...new Set(this.ignoreOutside)];
+
+    return this;
   }
 
-  syncState(state = null) {
-    const trigger = this.triggerEl;
-    const panel = this.panelEl;
+  isIgnoredTarget(target) {
+    return this.ignoreOutside.some((element) =>
+      element.contains(target)
+    );
+  }
 
-    if (!trigger || !panel) return false;
+  getElement(element, name) {
+    const el =
+      typeof element === "string" ? document.querySelector(element) : element;
 
-    const isOpen =
-      state === null
-        ? trigger.getAttribute("aria-expanded") === "true"
-        : Boolean(state);
+    if (!(el instanceof Element)) {
+      throw new Error(`Toggle ${name} must be a valid DOM Element.`);
+    }
 
-    trigger.setAttribute("aria-expanded", String(isOpen));
-    panel.setAttribute(this.stateAttr, isOpen ? "open" : "closed");
-
-    return isOpen;
+    return el;
   }
 
   setState(state, callback = true) {
@@ -117,49 +120,17 @@ export default class Toggle {
     const isOpen = state === "open" || state === true;
     const wasOpen = this.isOpen();
 
-    this.syncState(isOpen);
+    this.panelEl.setAttribute(this.stateAttr, isOpen ? "open" : "closed");
 
-    if (wasOpen === isOpen) return this;
+    if (this.triggerEl) {
+      this.triggerEl.setAttribute("aria-expanded", String(isOpen));
+    }
 
-    if (callback) {
-      if (isOpen) {
-        this.onOpen?.(this);
-      } else {
-        this.onClose?.(this);
-      }
+    if (wasOpen !== isOpen && callback) {
+      (isOpen ? this.onOpen : this.onClose)?.(this);
     }
 
     return this;
-  }
-
-  handleClick(event) {
-    if (this.destroyed) return;
-
-    const trigger = this.triggerEl;
-    const panel = this.panelEl;
-    const target = event.target;
-
-    if (!trigger || !panel || !(target instanceof Node)) return;
-
-    if (trigger === target || trigger.contains(target)) {
-      this.toggle();
-      return;
-    }
-
-    if (this.closeOutside && !panel.contains(target)) {
-      this.close();
-    }
-  }
-
-  handleKeydown(event) {
-    if (
-      !this.destroyed &&
-      this.closeEscape &&
-      this.isOpen() &&
-      event.key === "Escape"
-    ) {
-      this.close();
-    }
   }
 
   open() {
@@ -171,12 +142,39 @@ export default class Toggle {
   }
 
   toggle() {
-    return this.isOpen() ? this.close() : this.open();
+    return this.setState(this.isOpen() ? "closed" : "open");
   }
 
   isOpen() {
-    const trigger = this.triggerEl;
-    return trigger?.getAttribute("aria-expanded") === "true";
+    return this.panelEl.getAttribute(this.stateAttr) === "open";
+  }
+
+  handleClick(event) {
+    if (this.destroyed) return;
+
+    const target = event.target;
+
+    if (!(target instanceof Node)) return;
+
+    if (this.triggerEl?.contains(target)) {
+      this.toggle();
+      return;
+    }
+
+    if (
+      this.closeOutside &&
+      !this.panelEl.contains(target) &&
+      !this.triggerEl?.contains(target) &&
+      !this.isIgnoredTarget(target)
+    ) {
+      this.close();
+    }
+  }
+
+  handleKeydown(event) {
+    if (this.closeEscape && event.key === "Escape" && this.isOpen()) {
+      this.close();
+    }
   }
 
   destroy() {
@@ -185,22 +183,17 @@ export default class Toggle {
     document.removeEventListener("click", this.handleClick);
     document.removeEventListener("keydown", this.handleKeydown);
 
-    const trigger = this.triggerEl;
-    const panel = this.panelEl;
-
-    if (trigger) {
-      if (this.originalExpanded === null) {
-        trigger.removeAttribute("aria-expanded");
-      } else {
-        trigger.setAttribute("aria-expanded", this.originalExpanded);
-      }
+    if (this.originalState === null) {
+      this.panelEl.removeAttribute(this.stateAttr);
+    } else {
+      this.panelEl.setAttribute(this.stateAttr, this.originalState);
     }
 
-    if (panel) {
-      if (this.originalState === null) {
-        panel.removeAttribute(this.stateAttr);
+    if (this.triggerEl) {
+      if (this.originalExpanded === null) {
+        this.triggerEl.removeAttribute("aria-expanded");
       } else {
-        panel.setAttribute(this.stateAttr, this.originalState);
+        this.triggerEl.setAttribute("aria-expanded", this.originalExpanded);
       }
     }
 

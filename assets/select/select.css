@@ -287,29 +287,25 @@
 
 .select .options .option {
   position: relative;
-  display: flex;
+  display: block;
   align-items: center;
-
   width: 100%;
   min-height: 36px;
-
   padding: var(--space-2) var(--space-3);
-
   font-size: 13px;
   font-weight: var(--font-weight-medium);
   line-height: 1.4;
-
   color: var(--color-neutral-800);
   background-color: transparent;
-
   border-radius: var(--radius-sm);
-
   cursor: pointer;
   user-select: none;
-
   transition:
     color var(--duration-fast) ease-out,
     background-color var(--duration-fast) ease-out;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 /* Hover */

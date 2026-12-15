@@ -64,6 +64,11 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
+  transition: transform 0.2s ease-out;
+}
+
+#sidebar .item.active .title .caret {
+  transform: rotate(180deg);
 }
 
 /* ==========================================================================

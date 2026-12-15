@@ -95,16 +95,6 @@ View::startComponent('view://layouts/dashboard');
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-sm-12">
-                        <div class="form-field">
-                            <label class="form-label is-required">
-                                Address
-                            </label>
-                            <input type="text" class="input" placeholder="Building, street, landmark">
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
                     <div class="col-sm-6">
                         <div class="form-field">
                             <label class="form-label is-required">
@@ -135,6 +125,16 @@ View::startComponent('view://layouts/dashboard');
                                 City
                             </label>
                             <input type="text" class="input" placeholder="Town / City">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-field">
+                            <label class="form-label is-required">
+                                Address Line
+                            </label>
+                            <input type="text" class="input" placeholder="Building, street, landmark">
                         </div>
                     </div>
                 </div>

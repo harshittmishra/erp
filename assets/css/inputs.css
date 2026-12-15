@@ -340,3 +340,10 @@ textarea.input {
 .control-group .w-md {
   flex: 0 0 180px;
 }
+
+@media (max-width: 768px) {
+  .form-heading {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+}

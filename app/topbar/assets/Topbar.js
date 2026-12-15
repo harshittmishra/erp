@@ -5,9 +5,17 @@ import Select from "assets/select/Select.js";
 
 export default class Topbar {
   constructor() {
+    this.sidebarToggle = document.getElementById('sidebar_toggle');
+
+    this.initSidebarToggle();
     this.initLocationSelector();
     this.initProfileDropdown();
     this.initSignOut();
+  }
+
+  initSidebarToggle(callback = null) {
+    if (typeof callback !== "function") return;
+    this.sidebarToggle.addEventListener("click", callback);
   }
 
   initProfileDropdown() {

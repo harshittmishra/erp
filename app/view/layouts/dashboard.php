@@ -8,7 +8,7 @@ use Arbor\view\View;
 document()->initScript(
     'view://assets/js/DashboardLayout.js',
     'DashboardLayout',
-    ['sidebar', 'topbar']
+    ['sidebar', 'topbar', 'quickaccess']
 );
 
 extract($data, EXTR_SKIP);

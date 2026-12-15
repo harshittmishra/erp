@@ -1,6 +1,7 @@
 <?php
 
 document()->style('quickAccess://assets/quickAccess.css');
+document()->initScript('quickAccess://assets/QuickAccess.js', 'QuickAccess');
 
 ?>
 <div id="quick_access">
