@@ -36,5 +36,5 @@ jobs:
             'cd /var/www/erp && \
              git fetch origin main && \
              git reset --hard origin/main && \
-             COMPOSER=composer/composer.production.json composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader && \
+             composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader && \
              php arbor migrate:run -f'

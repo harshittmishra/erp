@@ -25,3 +25,6 @@ desktop.ini
 
 # local notes
 .notes/
+
+# composer development json
+/composer/
