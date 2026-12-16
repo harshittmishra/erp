@@ -35,7 +35,7 @@ return [
     'uploads_dir' => Expr::val('{root.dir}{root.uploads_path}')
         ->call('normalizeDirPath'),
 
-    'uploads_url' => Expr::val('{root.uri}{root.uploads_path}')
+    'uploads_url' => Expr::val('{root.url}{root.uploads_path}')
         ->call('normalizeUrlSlashes'),
 
     'keys_dir' => Expr::val('{root.dir}/keys')->call('normalizeDirPath'),

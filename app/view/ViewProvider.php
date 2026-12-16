@@ -37,6 +37,7 @@ class ViewProvider extends ServiceProvider
             $presenter->registerScheme(
                 'uploads',
                 Config::get('root.uploads_dir'),
+                Config::get('root.uploads_url'),
             );
 
             return $presenter;

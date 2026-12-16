@@ -19,8 +19,7 @@ View::startComponent('view://layouts/dashboard');
 <?= View::component('components://pageHeader', [
     'title' => 'New Location',
     'subtitle' => '',
-]);
-?>
+]); ?>
 
 <div class="container-fluid">
     <div class="row no-pad">
@@ -135,6 +134,13 @@ View::startComponent('view://layouts/dashboard');
                                 Address Line
                             </label>
                             <input type="text" class="input" placeholder="Building, street, landmark">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-field">
+                            <button class="block button primary">Save</button>
                         </div>
                     </div>
                 </div>

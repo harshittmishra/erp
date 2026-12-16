@@ -14,7 +14,7 @@ extract($data, EXTR_SKIP);
     <div id="locationSelector"></div>
     <div id="profileDropdown" class="dropmenu withicons profile_menu">
         <div class="selected" id="profile_menu">
-            <span class="avatar" style="background-image:url('profile_pic.jpg')"></span>
+            <span class="avatar" style="background-image:url('<?= asset('uploads://profile_pic.jpg') ?>')"></span>
             <span class="value">
                 <div class="text">
                     <h3>Harshit Mishra</h3>
