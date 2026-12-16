@@ -2,6 +2,11 @@
 
 document()->style('components://assets/css/inPageNav.css', [], 1);
 
+document()->initScript(
+    filename: 'components://assets/js/InPageNav.js',
+    name: 'InPageNav',
+);
+
 extract($data, EXTR_SKIP);
 
 ?>

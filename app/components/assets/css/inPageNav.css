@@ -85,6 +85,10 @@ body.filters_open #inpage_nav {
 }
 
 @media (max-width: 768px) {
+  #inpage_nav {
+    padding: 20px !important;
+  }
+
   #context_nav_toggle {
     display: block;
   }

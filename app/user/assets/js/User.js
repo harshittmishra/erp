@@ -1,21 +1,18 @@
-import DropUpload from "assets/dropUpload/DropUpload.js";
+export default class user {
+    constructor({ inpagenav }) {
+        this.inpagenav = inpagenav;
+        this.contextNavToggle = document.getElementById('contextNavToggle');
 
-export default class User {
-  constructor() {
-    this.initProfileUpload();
-  }
+        this.initInpageToggle();
+    }
 
-  initProfileUpload() {
-    const dropUpload = new DropUpload({
-      mount: "#avatar-uploader",
-      viewMode: "tile",
-      previewContainer: "#avatar-container",
-      allowedMimes: ["image/png", "image/jpeg"],
-      hideOnFile: true,
-      onCaptured(files) {
-        console.log("Captured:", files);
-        // upload files using FormData.
-      },
-    });
-  }
+    initInpageToggle() {
+        this.inpagenav.inpagenavToggle.setIgnoreOutside([
+            this.contextNavToggle,
+        ]);
+
+        this.contextNavToggle.addEventListener('click', () => {
+            this.inpagenav.toggle();
+        });
+    }
 }

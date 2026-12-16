@@ -4,15 +4,35 @@ use Arbor\view\View;
 
 document()->style('css/table.css', [], 10);
 
+document()->initScript(
+    filename: 'user://assets/js/User.js',
+    name: 'User',
+    dependencies: ['inpagenav'],
+    priority: 1
+);
+
 View::startComponent('view://layouts/dashboard');
 
 extract($data, EXTR_SKIP);
 ?>
 
-<?= View::component('components://pageHeader', [
+<?= View::startComponent('components://pageHeader', [
     'title' => 'Users',
     'subtitle' => 'Manage employees who can access the system.',
 ]) ?>
+
+<?php
+View::startSlot('actions');
+?>
+
+<button id="contextNavToggle" class="icon-button no-bg">
+    <span class="icon" style="background-image:url('<?= asset('asset://img/context_menu.png') ?>')"></span>
+</button>
+
+<?php
+View::endSlot();
+View::endComponent();
+?>
 
 <div class="container-fluid">
     <div class="row">
